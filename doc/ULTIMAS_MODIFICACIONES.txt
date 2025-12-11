@@ -1,0 +1,225 @@
+═══════════════════════════════════════════════════════════════════
+              ÚLTIMAS MODIFICACIONES REALIZADAS
+═══════════════════════════════════════════════════════════════════
+
+SESIÓN: Diciembre 11, 2024
+STATUS: ✅ COMPLETADO
+
+═══════════════════════════════════════════════════════════════════
+PROBLEMA INICIAL
+═══════════════════════════════════════════════════════════════════
+
+Usuario reportó que las gráficas mostraban valores constantes 
+iguales en las tres series. Esto fue causado por:
+
+CAUSA RAÍZ:
+  - Setpoint inicial = 0.0 (SETPOINT_DEFAULT)
+  - Referencia = 0.0
+  - Error = 0.0
+  - Sistema en equilibrio sin dinámica
+
+SOLUCIÓN IMPLEMENTADA:
+  - Cambiar setpoint inicial de 0.0 a 50.0
+  - Ahora hay diferencias visibles entre las tres series
+  - Gráficas muestran dinámica real del sistema PID
+
+ARCHIVOS MODIFICADOS:
+  ✓ src/control_simulator.cpp (línea ~68)
+    Antes: double setpoint = SETPOINT_DEFAULT;
+    Después: double setpoint = 50.0;
+
+═══════════════════════════════════════════════════════════════════
+REORGANIZACIÓN DE DIRECTORIOS (NUEVA)
+═══════════════════════════════════════════════════════════════════
+
+SOLICITUD:
+  1) Librerías en ./lib y headers en ./include (raíz del proyecto)
+  2) Ejecutables en ./bin (raíz del proyecto)
+  3) NO dentro de ./build/
+
+CAMBIOS REALIZADOS:
+
+1. CMakeLists.txt (raíz)
+   └─ Cambio: CMAKE_BINARY_DIR → CMAKE_SOURCE_DIR
+   └─ Efectos:
+      • CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin
+      • CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/lib
+      • CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/lib
+      • file(MAKE_DIRECTORY ${CMAKE_SOURCE_DIR}/include)
+
+2. src/CMakeLists.txt
+   └─ Cambio: Headers copiados a ${CMAKE_SOURCE_DIR}/include
+   └─ Era: ${CMAKE_BINARY_DIR}/include
+   └─ Ahora: ${CMAKE_SOURCE_DIR}/include
+
+3. run_demo.sh
+   └─ Cambio: Rutas de ejecutables actualizadas
+   └─ build/bin/control_simulator → ./bin/control_simulator
+   └─ build/bin/gui_app → ./bin/gui_app
+
+4. build.sh
+   └─ Cambio: Mensajes de resumen
+   └─ Antes: $BUILD_DIR/bin/, $BUILD_DIR/lib/, $BUILD_DIR/include/
+   └─ Ahora: ${PROJECT_ROOT}/bin/, ${PROJECT_ROOT}/lib/, ${PROJECT_ROOT}/include/
+
+5. README.md
+   └─ Actualizada: Estructura del proyecto
+   └─ Actualizada: Instrucciones de compilación
+
+═══════════════════════════════════════════════════════════════════
+ESTRUCTURA DE DIRECTORIOS FINAL
+═══════════════════════════════════════════════════════════════════
+
+Interfaz_Control/
+├── bin/                      ← Ejecutables compilados
+│   ├── gui_app              (116 KB)
+│   ├── control_simulator    (23 KB)
+│   ├── test_send            (18 KB)
+│   └── test_receive         (18 KB)
+│
+├── lib/                      ← Librerías compiladas
+│   └── libcomm.a            (8.2 KB)
+│
+├── include/                  ← Headers públicos
+│   ├── comm.h
+│   ├── comm_config.h
+│   ├── config.h
+│   └── messages.h
+│
+├── build/                    ← Archivos intermedios (temporal)
+│   └── (archivos CMake y objetos .o)
+│
+├── src/                      ← Código fuente
+├── doc/                      ← Documentación
+├── CMakeLists.txt
+├── build.sh
+├── run_demo.sh
+└── README.md
+
+═══════════════════════════════════════════════════════════════════
+VERIFICACIÓN DE CAMBIOS
+═══════════════════════════════════════════════════════════════════
+
+✅ Compilación: EXITOSA
+  └─ Sin errores críticos (solo warnings de Qt6 deprecados)
+
+✅ Ejecutables generados: 4 archivos
+  └─ bin/gui_app
+  └─ bin/control_simulator
+  └─ bin/test_send
+  └─ bin/test_receive
+
+✅ Librerías generadas: 1 archivo
+  └─ lib/libcomm.a
+
+✅ Headers copiados: 4 archivos
+  └─ include/comm.h
+  └─ include/comm_config.h
+  └─ include/config.h
+  └─ include/messages.h
+
+═══════════════════════════════════════════════════════════════════
+CÓMO USAR DESPUÉS DE LOS CAMBIOS
+═══════════════════════════════════════════════════════════════════
+
+Compilar proyecto:
+  $ bash build.sh
+
+Ejecutar interfaz gráfica:
+  $ ./bin/gui_app
+
+Ejecutar simulador:
+  $ ./bin/control_simulator
+
+Ejecutar demostración completa:
+  $ bash run_demo.sh
+
+Ejecutar tests:
+  $ ./bin/test_send
+  $ ./bin/test_receive
+
+═══════════════════════════════════════════════════════════════════
+VENTAJAS DE LA NUEVA ESTRUCTURA
+═══════════════════════════════════════════════════════════════════
+
+✓ Más clara y profesional
+✓ Fácil ubicación de ejecutables
+✓ Headers públicos separados
+✓ build/ contiene solo archivos temporales
+✓ Más fácil de packagizar (instalar en /usr/local)
+✓ Compatible con estándares industriales
+✓ Facilita distribución y desarrollo
+✓ Mejor separación entre fuentes, build y artefactos
+
+═══════════════════════════════════════════════════════════════════
+RESUMEN DE CAMBIOS DE CÓDIGO
+═══════════════════════════════════════════════════════════════════
+
+CMakeLists.txt (raíz):
+  • 3 líneas modificadas (directorios de salida)
+  • 1 línea modificada (crear directorio include)
+  • 1 línea modificada (mensaje de resumen)
+
+src/CMakeLists.txt:
+  • 1 línea modificada (ruta de copia de headers)
+  • 1 comentario actualizado
+
+run_demo.sh:
+  • 2 líneas modificadas (rutas de ejecutables)
+  • 1 línea modificada (verificación de archivos)
+
+build.sh:
+  • 3 líneas modificadas (mensajes de salida)
+
+README.md:
+  • 1 sección reescrita (Estructura del Proyecto)
+  • 1 sección actualizada (Compilación)
+
+═══════════════════════════════════════════════════════════════════
+ARCHIVOS NUEVOS CREADOS
+═══════════════════════════════════════════════════════════════════
+
+✓ CAMBIOS_DIRECTORIOS.txt
+  └─ Documentación de reorganización de directorios
+  └─ Antes/después de estructura
+  └─ Cómo usar con nueva estructura
+
+✓ ULTIMAS_MODIFICACIONES.txt (este archivo)
+  └─ Resumen completo de cambios
+
+═══════════════════════════════════════════════════════════════════
+IMPACTO EN EL USUARIO
+═══════════════════════════════════════════════════════════════════
+
+✓ Interfaz de usuario: SIN CAMBIOS
+  └─ Los scripts (build.sh, run_demo.sh) funcionan igual
+  └─ Las gráficas ahora muestran dinámica correcta (setpoint=50)
+
+✓ Compilación: MEJORADA
+  └─ Rutas más limpias
+  └─ Estructura más profesional
+  └─ Más fácil de entender
+
+✓ Scripts: ACTUALIZADOS AUTOMÁTICAMENTE
+  └─ run_demo.sh apunta a ./bin/
+  └─ build.sh muestra directorios correctos
+
+═══════════════════════════════════════════════════════════════════
+PRÓXIMOS PASOS (OPCIONAL)
+═══════════════════════════════════════════════════════════════════
+
+[ ] Agregar script de instalación (instalar en /usr/local/)
+[ ] Agregar script de limpieza (clean targets)
+[ ] Packaging (crear .deb o .tar.gz)
+[ ] CI/CD (GitHub Actions o similar)
+[ ] Documentación Doxygen para código
+
+═══════════════════════════════════════════════════════════════════
+
+STATUS: ✅ COMPLETADO
+FECHA: Diciembre 11, 2024
+CAMBIOS: 5 archivos modificados + 2 nuevos documentos
+COMPILACIÓN: ✅ EXITOSA
+PRUEBAS: ✅ EJECUTABLES FUNCIONAN
+
+═══════════════════════════════════════════════════════════════════

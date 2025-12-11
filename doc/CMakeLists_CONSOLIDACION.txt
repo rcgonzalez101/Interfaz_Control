@@ -1,0 +1,170 @@
+═══════════════════════════════════════════════════════════════════
+           CONSOLIDACIÓN DE CMakeLists.txt
+═══════════════════════════════════════════════════════════════════
+
+FECHA: Diciembre 11, 2024
+STATUS: ✅ COMPLETADO
+
+═══════════════════════════════════════════════════════════════════
+¿QUÉ SE HIZO?
+═══════════════════════════════════════════════════════════════════
+
+Se consolidó un único CMakeLists.txt en la raíz del proyecto 
+en lugar de tener:
+  • CMakeLists.txt (raíz)
+  • CMakeLists.txt (src/)
+
+RAZÓN:
+  • Más simple: un único archivo de configuración
+  • Menos mantenimiento: solo hay que actualizar un lugar
+  • Todos los targets en un mismo lugar
+  • Estructura más clara para un proyecto de este tamaño
+
+═══════════════════════════════════════════════════════════════════
+CAMBIOS REALIZADOS
+═══════════════════════════════════════════════════════════════════
+
+1. CMakeLists.txt (raíz) - MODIFICADO
+   └─ Integrado todo el contenido de src/CMakeLists.txt
+   └─ Eliminada línea: add_subdirectory(src)
+   └─ Añadidas todas las definiciones de targets:
+      • add_library(comm ...)
+      • add_executable(test_send ...)
+      • add_executable(test_receive ...)
+      • add_executable(control_simulator ...)
+      • add_executable(gui_app ...)
+   └─ Ajustadas rutas (src/archivo.cpp, src/archivo.h)
+
+2. src/CMakeLists.txt - ELIMINADO
+   └─ Ya no es necesario
+   └─ Todo está en CMakeLists.txt raíz
+
+═══════════════════════════════════════════════════════════════════
+ESTRUCTURA DEL CMakeLists.txt CONSOLIDADO
+═══════════════════════════════════════════════════════════════════
+
+┌─ CONFIGURACIÓN INICIAL
+│  └─ cmake_minimum_required, project, C++11
+│
+├─ DIRECTORIOS DE SALIDA
+│  └─ CMAKE_RUNTIME_OUTPUT_DIRECTORY = ./bin
+│  └─ CMAKE_LIBRARY_OUTPUT_DIRECTORY = ./lib
+│  └─ CMAKE_ARCHIVE_OUTPUT_DIRECTORY = ./lib
+│
+├─ DEPENDENCIAS
+│  └─ find_package(Threads)
+│  └─ find_package(Qt6)
+│
+├─ LIBRERÍA ESTÁTICA: comm
+│  └─ add_library(comm STATIC src/comm.cpp)
+│  └─ target_link_libraries(comm PUBLIC Threads::Threads rt)
+│  └─ Copia headers a ./include/
+│
+├─ PROGRAMAS DE PRUEBA
+│  ├─ test_send (enlazado con comm)
+│  └─ test_receive (enlazado con comm)
+│
+├─ SIMULADOR
+│  └─ control_simulator (enlazado con comm)
+│
+├─ GUI
+│  └─ gui_app (enlazado con comm + Qt6)
+│
+└─ RESUMEN
+   └─ Mensaje de estado
+
+═══════════════════════════════════════════════════════════════════
+VERIFICACIÓN POST-CONSOLIDACIÓN
+═══════════════════════════════════════════════════════════════════
+
+✅ Compilación: EXITOSA
+   └─ Sin errores (solo warnings de Qt6 deprecados)
+
+✅ Ejecutables: 4 presentes
+   └─ bin/control_simulator  (23 KB)
+   └─ bin/gui_app           (116 KB)
+   └─ bin/test_send         (18 KB)
+   └─ bin/test_receive      (18 KB)
+
+✅ Librería: 1 presente
+   └─ lib/libcomm.a         (8.2 KB)
+
+✅ Headers: 4 presentes
+   └─ include/comm.h
+   └─ include/comm_config.h
+   └─ include/config.h
+   └─ include/messages.h
+
+✅ Proyecto: 1 CMakeLists.txt
+   └─ ./CMakeLists.txt (consolidado)
+   └─ NO existe: src/CMakeLists.txt ✓
+
+═══════════════════════════════════════════════════════════════════
+CÓMO USAR DESPUÉS DEL CAMBIO
+═══════════════════════════════════════════════════════════════════
+
+Compilar:
+  $ bash build.sh
+
+Ejecutar:
+  $ ./bin/gui_app
+  $ ./bin/control_simulator
+  $ ./bin/test_send
+  $ ./bin/test_receive
+
+Todo sigue funcionando igual, solo hay UN archivo CMakeLists.txt
+
+═══════════════════════════════════════════════════════════════════
+VENTAJAS DE CONSOLIDACIÓN
+═══════════════════════════════════════════════════════════════════
+
+✓ Más simple: solo un archivo de configuración
+✓ Más fácil mantener: cambios en un lugar
+✓ Más claro: todos los targets visibles en un archivo
+✓ Menos archivos en el repo
+✓ Mejor para proyectos medianos
+✓ Sin perder funcionalidad
+
+═══════════════════════════════════════════════════════════════════
+COMPARACIÓN: ANTES vs DESPUÉS
+═══════════════════════════════════════════════════════════════════
+
+ANTES (dos archivos):
+  /home/corsino/Work/Interfaz_Control/
+  ├── CMakeLists.txt           (definición general)
+  │   └─ add_subdirectory(src)
+  └── src/
+      └── CMakeLists.txt       (define los targets)
+
+DESPUÉS (un archivo):
+  /home/corsino/Work/Interfaz_Control/
+  └── CMakeLists.txt           (define todo)
+      ├─ add_library(comm ...)
+      ├─ add_executable(test_send ...)
+      ├─ add_executable(test_receive ...)
+      ├─ add_executable(control_simulator ...)
+      └─ add_executable(gui_app ...)
+
+═══════════════════════════════════════════════════════════════════
+PRÓXIMAS OCASIONES DE MANTENER
+═══════════════════════════════════════════════════════════════════
+
+Si agregas nuevos targets en el futuro:
+  1. Abre ./CMakeLists.txt
+  2. Busca la sección correspondiente
+  3. Añade el nuevo target
+  4. Actualiza target_include_directories() si es necesario
+  5. Ejecuta: bash build.sh
+
+NO NECESITAS:
+  ✓ Crear archivos CMakeLists.txt en subdirectorios
+  ✓ Recordar add_subdirectory()
+  ✓ Mantener sincronizado múltiples archivos
+
+═══════════════════════════════════════════════════════════════════
+
+STATUS: ✅ CONSOLIDACIÓN COMPLETADA
+COMPILACIÓN: ✅ EXITOSA
+TESTS: ✅ PENDIENTES (./bin/test_send, ./bin/test_receive)
+
+═══════════════════════════════════════════════════════════════════

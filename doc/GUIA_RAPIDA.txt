@@ -1,0 +1,196 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║         GUÍA RÁPIDA - SISTEMA DE CONTROL PID Qt6                 ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+📁 PROYECTO: /home/corsino/Work/Interfaz_Control
+
+🚀 INICIO RÁPIDO
+═══════════════════════════════════════════════════════════════════
+
+Opción 1: Script automático (RECOMENDADO)
+───────────────────────────────────────────
+  $ cd /home/corsino/Work/Interfaz_Control
+  $ bash run_demo.sh
+
+  → Inicia automáticamente simulador + GUI
+  → Presiona Ctrl+C para salir
+
+
+Opción 2: Manual en dos terminales
+───────────────────────────────────────────
+  Terminal 1 (Simulador):
+    $ cd /home/corsino/Work/Interfaz_Control
+    $ ./build/bin/control_simulator
+
+  Terminal 2 (Interfaz Gráfica):
+    $ cd /home/corsino/Work/Interfaz_Control
+    $ ./build/bin/gui_app
+
+  → Ambos procesos pueden iniciarse en cualquier orden
+
+
+📊 COMPONENTES
+═══════════════════════════════════════════════════════════════════
+
+1. SIMULADOR (control_simulator)
+   - Genera datos de un sistema dinámico
+   - Implementa control PID en tiempo real
+   - Recibe parámetros desde la GUI
+
+2. INTERFAZ GRÁFICA (gui_app)
+   - Visualiza 3 gráficas en tiempo real
+   - Permite ajustar parámetros Kp, Ki, Kd
+   - Permite cambiar setpoint y tipo de señal
+   - Envía cambios al simulador
+
+
+🎮 CONTROLES EN LA GUI
+═══════════════════════════════════════════════════════════════════
+
+Spinboxes (controles numéricos):
+  - Kp: Ganancia proporcional (0-10)
+  - Ki: Ganancia integral (0-10)
+  - Kd: Ganancia derivativa (0-10)
+  - Setpoint: Valor deseado (-50 a 150)
+
+ComboBox (selector):
+  - Tipo de señal:
+    • Escalón → Entrada constante
+    • Rampa → Entrada triangular (onda diente de sierra)
+    • Senoidal → Entrada sinusoidal
+
+Botones:
+  - Enviar Parámetros: Transmite cambios al simulador
+  - Restaurar Valores: Vuelve a valores por defecto
+
+Barra de Estado (abajo):
+  - Muestra número de mensajes recibidos
+  - Última actualización en segundos
+
+
+📈 GRÁFICAS
+═══════════════════════════════════════════════════════════════════
+
+Gráfica 1 (AZUL) - Referencia
+  → Entrada del controlador (según tipo de señal)
+
+Gráfica 2 (ROJA) - Acción de Control
+  → Salida del controlador PID
+
+Gráfica 3 (VERDE) - Salida del Sistema
+  → Respuesta del sistema (lo que queremos controlar)
+
+Rango visualización: -10 a 110
+Máximo 500 puntos por gráfica (buffer circular)
+
+
+💡 CONSEJOS
+═══════════════════════════════════════════════════════════════════
+
+Para ver dinámica clara:
+  1. Dejar Kp=1, Ki=0.5, Kd=0.2 (valores default)
+  2. Usar Setpoint=50 (default en simulador)
+  3. Tipo de entrada: Escalón
+  4. Observar cómo la salida (verde) sigue la referencia (azul)
+     con la acción del control (rojo)
+
+Para experimentar con control PID:
+  1. Aumentar Kp: Respuesta más rápida (pero oscilaciones)
+  2. Aumentar Ki: Elimina error en estado estable
+  3. Aumentar Kd: Amortiguación de oscilaciones
+  4. Cambiar a Rampa o Senoidal para ver seguimiento dinámico
+
+
+⚙️  COMPILACIÓN
+═══════════════════════════════════════════════════════════════════
+
+Si necesitas recompilar:
+
+  $ bash build.sh
+
+Esto genera:
+  - build/bin/gui_app
+  - build/bin/control_simulator
+  - build/bin/test_send
+  - build/bin/test_receive
+  - build/lib/libcomm.a
+  - build/include/*.h
+
+
+🔧 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+P: La GUI muestra gráficas planas (todos valores iguales)
+R: El setpoint estaba en 0. Cambiar a setpoint > 0 (ej: 50)
+
+P: Error: "No se pudo abrir cola de datos"
+R: Limpiar colas antiguas: rm -f /dev/mqueue/mq_*
+   Luego reiniciar simulador + GUI
+
+P: GUI no recibe datos
+R: Verificar que simulador está corriendo (ps aux | grep control)
+   Verificar parámetros en config.h son compatibles
+
+P: Compilación falla
+R: Asegurar Qt6 está instalado
+   Versión mínima CMake: 3.16
+   C++ estándar: 11
+
+
+📂 ESTRUCTURA
+═══════════════════════════════════════════════════════════════════
+
+Interfaz_Control/
+├── build/              # Directorios de compilación
+│   ├── bin/            # Ejecutables
+│   ├── lib/            # Librerías (libcomm.a)
+│   └── include/        # Headers
+├── src/                # Código fuente
+│   ├── comm.h/cpp      # Librería comunicación
+│   ├── mainwindow.*    # Ventana principal Qt
+│   ├── main.cpp        # Entrada de la aplicación
+│   └── control_simulator.cpp  # Simulador
+├── doc/                # Documentación
+├── CMakeLists.txt      # Config CMake
+├── build.sh            # Script compilación
+└── run_demo.sh         # Script demo
+
+
+📚 DOCUMENTACIÓN COMPLETA
+═══════════════════════════════════════════════════════════════════
+
+Ver archivos:
+  - README.md                    → Guía completa
+  - ESTADO_PROYECTO.txt          → Estado actual
+  - PROBLEMAS_Y_SOLUCIONES.txt   → Errores y soluciones
+  - doc/DISEÑO_GUI.md            → Especificación GUI
+  - doc/DISEÑO_COMUNICACION.md   → Protocolo IPC
+
+
+❓ PREGUNTAS FRECUENTES
+═══════════════════════════════════════════════════════════════════
+
+¿Necesito dos procesos separados?
+  → Sí, así se demuestra comunicación IPC (message queues)
+  → Alternativamente podrían ser threads (pero no es el caso)
+
+¿Puedo cambiar el número de gráficas?
+  → Sí, editar config.h: REPRESENTACION_SIMPLE (1=3, 0=6)
+  → Recompilar con: bash build.sh
+
+¿Qué es POSIX Message Queues?
+  → Sistema de comunicación entre procesos (IPC)
+  → Alternativa a: TCP/UDP, sockets UNIX, pipes, shared memory
+
+¿Por qué valores iguales en las 3 gráficas?
+  → Significa que setpoint=0, error=0, sistema equilibrado
+  → Solución: Usar setpoint > 0 para ver dinámica
+
+¿Cómo modificar el periodo de muestreo?
+  → Editar config.h: CHART_UPDATE_MS = 100 (milisegundos)
+  → Recompilar
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+¡Listo para comenzar! Ejecuta: bash run_demo.sh
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

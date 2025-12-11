@@ -1,0 +1,37 @@
+# Directorios de build
+build/
+cmake-build-*/
+.cmake/
+bin/
+lib/
+include/
+
+# Archivos de objeto
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+
+# Ejecutables
+test_send
+test_receive
+*.exe
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# CMake
+CMakeUserPresets.json
+cmake_install.cmake
+CMakeCache.txt
+Makefile
+
+# Colas de mensajes POSIX
+/dev/mqueue/mq_*

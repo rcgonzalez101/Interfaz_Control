@@ -1,0 +1,265 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║                    ÍNDICE DE DOCUMENTACIÓN                       ║
+║          Sistema de Control PID con Interfaz Gráfica Qt6         ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+PROYECTO: /home/corsino/Work/Interfaz_Control
+ESTADO: ✅ COMPLETADO Y FUNCIONAL
+
+═══════════════════════════════════════════════════════════════════
+📚 DOCUMENTACIÓN DISPONIBLE
+═══════════════════════════════════════════════════════════════════
+
+1. GUIA_RAPIDA.txt ⭐ COMIENZA AQUÍ
+   └─ Guía rápida de 5 minutos para empezar
+   └─ Instrucciones básicas para compilar y ejecutar
+   └─ Consejos rápidos para experimentar con el sistema
+   └─ Sección de preguntas frecuentes (FAQ)
+
+2. DEMO_PASO_A_PASO.txt ⭐ PARA PRESENTACIONES
+   └─ Guía detallada paso a paso para demostración
+   └─ 10 pasos interactivos para explorar el sistema
+   └─ Cómo observar efectos de parámetros PID
+   └─ Puntos didácticos para presentar a otros
+
+3. RESUMEN_FINAL.txt
+   └─ Resumen ejecutivo del proyecto
+   └─ Estadísticas finales
+   └─ Mejoras implementadas
+   └─ Lista de todos los componentes completados
+
+4. ESTADO_PROYECTO.txt
+   └─ Detalles técnicos exhaustivos
+   └─ Estado de cada componente
+   └─ Arquitectura de comunicación
+   └─ Decisiones de diseño justificadas
+
+5. PROBLEMAS_Y_SOLUCIONES.txt
+   └─ Registro de todos los problemas encontrados
+   └─ Cómo se solucionó cada uno
+   └─ Cambios realizados en código y configuración
+   └─ Lecciones aprendidas
+
+6. README.md
+   └─ Documentación profesional del proyecto
+   └─ Requisitos del sistema
+   └─ Instrucciones de compilación
+   └─ Protocolo de comunicación
+   └─ Troubleshooting y notas de seguridad
+
+7. doc/DISEÑO_GUI.md
+   └─ Especificación técnica de la interfaz gráfica
+   └─ Layout y componentes
+   └─ Comportamiento de gráficas
+   └─ Controles y parámetros
+
+8. doc/DISEÑO_COMUNICACION.md
+   └─ Protocolo POSIX Message Queues
+   └─ Estructura de mensajes (DataMessage, ParamsMessage)
+   └─ Serialización manual (bytes exactos)
+   └─ Flujo de comunicación entre procesos
+
+═══════════════════════════════════════════════════════════════════
+🗂️  ESTRUCTURA DE CARPETAS
+═══════════════════════════════════════════════════════════════════
+
+Interfaz_Control/
+│
+├── 📄 GUIA_RAPIDA.txt          ⭐ EMPEZA AQUÍ
+├── 📄 DEMO_PASO_A_PASO.txt     ⭐ PARA DEMOSTRAR
+├── 📄 RESUMEN_FINAL.txt
+├── 📄 ESTADO_PROYECTO.txt
+├── 📄 PROBLEMAS_Y_SOLUCIONES.txt
+├── 📄 README.md
+│
+├── 🔨 build.sh                 Script de compilación
+├── 🚀 run_demo.sh              Script para lanzar simulador + GUI
+├── 📋 CMakeLists.txt           Configuración CMake raíz
+│
+├── src/                        Código fuente C++
+│   ├── CMakeLists.txt          Configuración CMake módulo
+│   ├── comm.h / comm.cpp       Librería comunicación IPC
+│   ├── config.h                Parámetros configurables
+│   ├── messages.h              Estructuras de mensajes
+│   ├── comm_config.h           Configuración de colas
+│   ├── mainwindow.h / cpp      Interfaz gráfica Qt6
+│   ├── main.cpp                Entrada aplicación Qt
+│   ├── control_simulator.cpp   Simulador PID
+│   ├── test_send.cpp           Test de envío
+│   └── test_receive.cpp        Test de recepción
+│
+├── doc/                        Documentación técnica
+│   ├── DISEÑO_GUI.md
+│   └── DISEÑO_COMUNICACION.md
+│
+└── build/                      Directorio de compilación (generado)
+    ├── bin/
+    │   ├── gui_app             Ejecutable interfaz gráfica
+    │   ├── control_simulator   Ejecutable simulador
+    │   ├── test_send           Ejecutable test envío
+    │   └── test_receive        Ejecutable test recepción
+    │
+    ├── lib/
+    │   └── libcomm.a           Librería comunicación
+    │
+    └── include/
+        └── (headers copiados)
+
+═══════════════════════════════════════════════════════════════════
+🎯 GUÍA DE LECTURA SEGÚN TU NECESIDAD
+═══════════════════════════════════════════════════════════════════
+
+"Quiero empezar AHORA"
+  → Lee: GUIA_RAPIDA.txt
+  → Ejecuta: bash run_demo.sh
+
+"Quiero entender CÓMO FUNCIONA"
+  → Lee: ESTADO_PROYECTO.txt (sección Arquitectura)
+  → Lee: doc/DISEÑO_COMUNICACION.md
+  → Lee: doc/DISEÑO_GUI.md
+
+"Tengo PROBLEMAS y no funciona"
+  → Lee: PROBLEMAS_Y_SOLUCIONES.txt
+  → Lee: README.md (Sección Troubleshooting)
+
+"Quiero PRESENTAR el proyecto"
+  → Lee: DEMO_PASO_A_PASO.txt
+  → Lee: RESUMEN_FINAL.txt (Puntos didácticos)
+
+"Quiero MODIFICAR el código"
+  → Lee: ESTADO_PROYECTO.txt (Sección Arquitectura)
+  → Edita: src/config.h (parámetros)
+  → Compila: bash build.sh
+
+"Quiero APRENDER de sistemas de control"
+  → Lee: doc/DISEÑO_COMUNICACION.md
+  → Observa: control_simulator.cpp (implementación PID)
+  → Experimenta: DEMO_PASO_A_PASO.txt (ajusta parámetros)
+
+═══════════════════════════════════════════════════════════════════
+📊 CONTENIDO POR ARCHIVO
+═══════════════════════════════════════════════════════════════════
+
+GUIA_RAPIDA.txt (400 líneas)
+  ├─ Inicio en 5 minutos
+  ├─ Componentes del sistema
+  ├─ Cómo usar la GUI
+  ├─ Consejos para experimentos
+  └─ Preguntas frecuentes
+
+DEMO_PASO_A_PASO.txt (600 líneas)
+  ├─ 10 pasos interactivos
+  ├─ Observaciones esperadas
+  ├─ Cambios de parámetros
+  ├─ Tuning PID en vivo
+  └─ Puntos para presentación
+
+RESUMEN_FINAL.txt (300 líneas)
+  ├─ Estadísticas del proyecto
+  ├─ Mejoras realizadas
+  ├─ Funcionalidades implementadas
+  ├─ Configuración disponible
+  └─ Próximos pasos opcionales
+
+ESTADO_PROYECTO.txt (400 líneas)
+  ├─ Componentes completados
+  ├─ Compilación y ejecución
+  ├─ Características funcionales
+  ├─ Arquitectura de comunicación
+  ├─ Decisiones de diseño
+  └─ Lecciones educativas
+
+PROBLEMAS_Y_SOLUCIONES.txt (300 líneas)
+  ├─ 6 problemas identificados
+  ├─ Causas raíz analizadas
+  ├─ Soluciones implementadas
+  └─ Lecciones aprendidas
+
+README.md (300 líneas)
+  ├─ Requisitos del sistema
+  ├─ Pasos de compilación
+  ├─ Instrucciones de ejecución
+  ├─ Protocolo de comunicación
+  ├─ Troubleshooting
+  └─ Notas de seguridad
+
+doc/DISEÑO_GUI.md (200 líneas)
+  ├─ Layout de la ventana
+  ├─ Componentes Qt6
+  ├─ Gráficas y series
+  ├─ Parámetros y controles
+  └─ Actualizaciones en tiempo real
+
+doc/DISEÑO_COMUNICACION.md (300 líneas)
+  ├─ POSIX Message Queues
+  ├─ Estructura DataMessage (57 bytes)
+  ├─ Estructura ParamsMessage (37 bytes)
+  ├─ Serialización manual
+  ├─ Secuencia de comunicación
+  └─ Manejo de errores
+
+═══════════════════════════════════════════════════════════════════
+⚡ INFORMACIÓN RÁPIDA
+═══════════════════════════════════════════════════════════════════
+
+Compilación:
+  $ bash build.sh
+
+Ejecutar:
+  $ bash run_demo.sh
+
+Compilado correctamente:
+  ✓ 4 ejecutables en build/bin/
+  ✓ 1 librería en build/lib/
+  ✓ 11 archivos .h/.cpp en src/
+
+Líneas de código:
+  ✓ 1,154 líneas C++ totales
+  ✓ 400 líneas librería comunicación
+  ✓ 330 líneas GUI Qt6
+  ✓ 200 líneas simulador PID
+
+Tamaño compilado:
+  ✓ gui_app: 116 KB
+  ✓ control_simulator: 23 KB
+  ✓ Pruebas: 36 KB
+
+═══════════════════════════════════════════════════════════════════
+🔗 RELACIONES ENTRE DOCUMENTOS
+═══════════════════════════════════════════════════════════════════
+
+GUIA_RAPIDA.txt
+  ├─→ README.md (para más detalles)
+  └─→ DEMO_PASO_A_PASO.txt (para experimentar)
+
+DEMO_PASO_A_PASO.txt
+  ├─→ ESTADO_PROYECTO.txt (entender arquitectura)
+  └─→ doc/DISEÑO_GUI.md (detalles de controles)
+
+PROBLEMAS_Y_SOLUCIONES.txt
+  └─→ ESTADO_PROYECTO.txt (contexto general)
+
+README.md
+  ├─→ doc/DISEÑO_COMUNICACION.md (protocolo)
+  └─→ doc/DISEÑO_GUI.md (componentes)
+
+═══════════════════════════════════════════════════════════════════
+📝 NOTAS
+═══════════════════════════════════════════════════════════════════
+
+• Todos los documentos están en español
+• Incluyen ejemplos prácticos y diagramas ASCII
+• Están organizados por nivel de detalle
+• Puedes leerlos en cualquier orden según necesites
+• Los archivos .md (markdown) están en carpeta doc/
+
+═══════════════════════════════════════════════════════════════════
+
+¡Gracias por usar este proyecto educativo de Control PID!
+
+Para comenzar:
+  1. Lee GUIA_RAPIDA.txt (5 min)
+  2. Ejecuta bash run_demo.sh
+  3. Sigue DEMO_PASO_A_PASO.txt para experimentar
+
+═══════════════════════════════════════════════════════════════════

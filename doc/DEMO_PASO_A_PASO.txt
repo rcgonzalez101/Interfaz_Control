@@ -1,0 +1,305 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║            DEMOSTRACIÓN PASO A PASO - SISTEMA PID Qt6             ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+Este documento te guía para hacer una demostración interactiva
+del sistema de control PID con interfaz gráfica Qt6.
+
+═══════════════════════════════════════════════════════════════════
+PASO 1: PREPARACIÓN
+═══════════════════════════════════════════════════════════════════
+
+1. Abre una terminal:
+   $ cd /home/corsino/Work/Interfaz_Control
+
+2. Verifica que está compilado:
+   $ ls -lh build/bin/
+   
+   Deberías ver:
+   • control_simulator (23 KB)
+   • gui_app (116 KB)
+   • test_send (18 KB)
+   • test_receive (18 KB)
+
+3. Si no está compilado, ejecuta:
+   $ bash build.sh
+
+═══════════════════════════════════════════════════════════════════
+PASO 2: INICIAR LA DEMOSTRACIÓN
+═══════════════════════════════════════════════════════════════════
+
+Ejecuta:
+  $ bash run_demo.sh
+
+Verás output como este:
+
+  ╔═══════════════════════════════════════════════════════════╗
+  ║  DEMO: Sistema de Control PID con Qt6                    ║
+  ╚═══════════════════════════════════════════════════════════╝
+  
+  📌 Este script ejecutará:
+     1. Simulador de Control PID (proceso generador de datos)
+     2. Interfaz Gráfica (receptor de datos y control)
+  
+  🔗 Comunicación: POSIX Message Queues
+     - /mq_data_to_gui       (datos del simulador hacia GUI)
+     - /mq_params_to_proc    (parámetros de GUI hacia simulador)
+  
+  🧹 Limpiando colas de mensajes antiguas...
+  
+  🚀 Iniciando simulador de control...
+     PID: XXXX
+  
+  🎨 Iniciando interfaz gráfica...
+     PID: YYYY
+  
+  ✅ Sistema iniciado correctamente
+
+═══════════════════════════════════════════════════════════════════
+PASO 3: OBSERVAR LA INTERFAZ GRÁFICA
+═══════════════════════════════════════════════════════════════════
+
+La ventana de la GUI mostrará:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Sistema de Control PID - Interfaz Gráfico                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ╔─────────────────┐  ╔─────────────────┐  ╔─────────────┐  │
+│  │  Gráfica 1      │  │  Gráfica 2      │  │  Gráfica 3  │  │
+│  │  (Referencia    │  │  (Control)      │  │  (Salida)   │  │
+│  │   - Azul)       │  │   - Rojo)       │  │   - Verde)  │  │ 
+│  │                 │  │                 │  │             │  │
+│  │ /               │  │ /|              │  │    /--      │  │
+│  │/                │  │/ \.             │  │   /  \----  │  │
+│  └─────────────────┘  └─────────────────┘  └─────────────┘  │
+│                                                             │
+├─────────────────────────────────────────────────────────────┤
+│ Parámetros PID                                              │
+│ Kp: [1.0   ↑ ↓]  Ki: [0.5   ↑ ↓]  Kd: [0.2   ↑ ↓]           │
+│ Setpoint: [50.0   ↑ ↓]  Tipo: [Escalón ▼]                   │
+│ [Enviar Parámetros]  [Restaurar Valores]                    │
+├─────────────────────────────────────────────────────────────┤
+│ Conectado  Mensajes: 150  Última actualización: 15.0s       │
+└─────────────────────────────────────────────────────────────┘
+
+Las gráficas mostrarán datos actualizándose en tiempo real.
+
+═══════════════════════════════════════════════════════════════════
+PASO 4: INTERACCIÓN - OBSERVAR RESPUESTA AL ESCALÓN
+═══════════════════════════════════════════════════════════════════
+
+Con la configuración actual (Escalón, Setpoint=50):
+
+1. Observa las gráficas:
+   • AZUL (Referencia): Línea horizontal en 50
+   • ROJO (Control): Acción del controlador (sube luego baja)
+   • VERDE (Salida): Sigue la referencia (respuesta dinámica)
+
+2. ¿Qué ves?
+   → La salida (verde) sube gradualmente hacia 50
+   → El control (rojo) hace la acción necesaria
+   → Es la respuesta típica de un sistema de primer orden
+
+3. Estamos viendo el TRANSITORIO del sistema
+
+═══════════════════════════════════════════════════════════════════
+PASO 5: EXPERIMENTACIÓN - CAMBIAR TIPO DE ENTRADA
+═══════════════════════════════════════════════════════════════════
+
+1. En el ComboBox de "Tipo", selecciona: Rampa
+
+2. Presiona: [Enviar Parámetros]
+
+3. Observa:
+   • AZUL: Ahora sube/baja en triangular (rampa)
+   • ROJO: Acción de control cambia para seguir la rampa
+   • VERDE: Intenta seguir la referencia
+
+4. Prueba también: Senoidal
+   • AZUL: Oscila sinusoidalmente
+   • VERDE: Intenta seguir la oscilación
+
+═══════════════════════════════════════════════════════════════════
+PASO 6: TUNING DE PARÁMETROS - AUMENTAR Kp
+═══════════════════════════════════════════════════════════════════
+
+Esto demuestra el efecto de la ganancia proporcional:
+
+1. Cambia Kp de 1.0 a 2.0:
+   [Kp: 1.0 ↑]  → Haz clic varias veces en ↑ para que suba
+   (O escribe directamente: elimina el valor y escribe 2.0)
+
+2. Presiona: [Enviar Parámetros]
+
+3. Observa cambios:
+   • ROJO (Control): Ahora con mayor amplitud
+   • VERDE (Salida): Sube más rápido
+   • Posible overshoot (supera el setpoint antes de estabilizar)
+
+4. Prueba aumentar más (Kp = 3.0, 4.0)
+   • Cada vez más rápido pero más oscilatoria
+   • A partir de Kp > 5: Sistema puede oscilar mucho
+
+═══════════════════════════════════════════════════════════════════
+PASO 7: AMORTIGUACIÓN - AUMENTAR Kd
+═══════════════════════════════════════════════════════════════════
+
+Esto demuestra el efecto derivativo (amortiguación):
+
+1. Vuelve a Kp = 1.0 (restaurar si es necesario)
+
+2. Aumenta Kd a 0.5 o 1.0:
+   [Kd: 0.2 ↑]  → Sube lentamente
+
+3. Presiona: [Enviar Parámetros]
+
+4. Observa:
+   • ROJO: Ahora con "frenado" más suave
+   • VERDE: Sube más suavemente sin overshoot
+   • Respuesta más amortiguada
+
+5. Prueba Kd = 0.0
+   • Sin derivativa: Más oscilatoria
+   • Prueba Kd = 0.5 y luego 1.0
+   • Verás cómo cada vez es más amortiguada
+
+═══════════════════════════════════════════════════════════════════
+PASO 8: ERROR EN ESTADO ESTABLE - AUMENTAR Ki
+═══════════════════════════════════════════════════════════════════
+
+Esto demuestra la integral (elimina error permanente):
+
+1. Cambia a Setpoint = 40:
+   [Setpoint: 50.0]  → Cambia a 40.0
+
+2. Fija Kp = 0.5, Ki = 0.0:
+   Para ver claramente el efecto
+
+3. Presiona: [Enviar Parámetros]
+
+4. Observa:
+   • ROJO (Control): Acción proporcional solamente
+   • VERDE (Salida): Puede no llegar exactamente a 40
+   • Hay un error residual (offset)
+
+5. Ahora cambia Ki a 1.0:
+   [Ki: 0.0 ↑]  → Aumento gradual
+
+6. Presiona: [Enviar Parámetros]
+
+7. Observa:
+   • ROJO: Ahora con componente integral (acciones más prolongadas)
+   • VERDE: Eventualmente alcanza exactamente 40
+   • El integral "empuja" hasta eliminar el error
+
+═══════════════════════════════════════════════════════════════════
+PASO 9: CAMBIO DE SETPOINT EN TIEMPO REAL
+═══════════════════════════════════════════════════════════════════
+
+Demuestra que el controlador se adapta:
+
+1. Restaura valores: [Restaurar Valores]
+
+2. Cambia Setpoint a 80:
+   [Setpoint: 50.0]  → Cambia a 80.0
+
+3. Presiona: [Enviar Parámetros]
+
+4. Observa transición:
+   • AZUL: Salta de 50 a 80
+   • ROJO: Nueva acción de control
+   • VERDE: Sube para alcanzar 80
+
+5. Cambia a Setpoint = 20:
+   [Setpoint: 80.0]  → Cambia a 20.0
+
+6. Presiona: [Enviar Parámetros]
+
+7. Observa:
+   • AZUL: Baja a 20
+   • VERDE: Sigue bajando
+   • Sistema se adapta en tiempo real
+
+═══════════════════════════════════════════════════════════════════
+PASO 10: VER EL BUFFER CIRCULAR EN ACCIÓN
+═══════════════════════════════════════════════════════════════════
+
+Las gráficas tienen un máximo de 500 puntos:
+
+1. Deja ejecutando por 1-2 minutos
+
+2. Observa:
+   • El eje X (tiempo) va creciendo
+   • Los puntos antiguos se descartan (buffer circular)
+   • Las gráficas "se desplazan" hacia la izquierda
+   • Solo muestra los últimos ~50 segundos
+
+3. En la barra de estado:
+   • "Mensajes: XXX" cuenta cuántos mensajes se han recibido
+   • "Última actualización: 45.2s" muestra el tiempo simulado
+
+═══════════════════════════════════════════════════════════════════
+CIERRE DE LA DEMOSTRACIÓN
+═══════════════════════════════════════════════════════════════════
+
+Para detener todo:
+
+Opción 1 (Fácil):
+  Presiona Ctrl+C en la terminal donde ejecutaste run_demo.sh
+  → Cierra automáticamente ambos procesos
+  → Limpia las colas de mensajes
+
+Opción 2 (Manual):
+  Cierra la ventana de la GUI
+  → El simulador continuará corriendo
+  → Presiona Ctrl+C en el simulador para pararlo
+
+═══════════════════════════════════════════════════════════════════
+RESUMEN DE LO QUE DEMOSTRASTE
+═══════════════════════════════════════════════════════════════════
+
+✓ Comunicación IPC en tiempo real entre procesos
+✓ Visualización de gráficas en tiempo real con Qt6
+✓ Control PID con parámetros ajustables dinámicamente
+✓ Efecto de cada componente PID (P, I, D)
+✓ Respuesta del sistema a diferentes entradas
+✓ Cambios en setpoint con adaptación en tiempo real
+✓ Sistema robusto sin bloqueos de GUI
+
+═══════════════════════════════════════════════════════════════════
+PUNTOS DIDÁCTICOS PARA MOSTRAR
+═══════════════════════════════════════════════════════════════════
+
+Al mostrar a otros, enfatiza:
+
+1. "Esto son DOS procesos independientes comunicándose"
+   → Simulador genera datos
+   → GUI los recibe y visualiza
+   → Sin threads, sin locks, comunicación simple
+
+2. "Los parámetros se pueden cambiar mientras está ejecutando"
+   → No hace falta reiniciar
+   → Cambios en tiempo real
+
+3. "Cada componente PID tiene un efecto diferente"
+   → Kp: Rapidez de respuesta
+   → Ki: Eliminación de error persistente
+   → Kd: Amortiguación de oscilaciones
+
+4. "Las gráficas muestran exactamente qué hace el controlador"
+   → Rojo: Acción del controlador
+   → Azul: Lo que queremos lograr
+   → Verde: Lo que realmente pasa
+
+5. "Sistema robusto y educativo"
+   → Código C++ moderno (C++11)
+   → Qt6 profesional
+   → CMake para build
+   → POSIX para IPC
+
+═══════════════════════════════════════════════════════════════════
+
+¡Listo para presentar tu proyecto de control PID!
+
+═══════════════════════════════════════════════════════════════════

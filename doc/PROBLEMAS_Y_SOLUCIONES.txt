@@ -1,0 +1,233 @@
+═══════════════════════════════════════════════════════════════════
+REGISTRO DE PROBLEMAS Y SOLUCIONES
+═══════════════════════════════════════════════════════════════════
+
+PROYECTO: Sistema de Control PID Qt6
+FECHA: Diciembre 2024
+RESUMEN: Todos los problemas identificados fueron resueltos
+
+═══════════════════════════════════════════════════════════════════
+PROBLEMA #1: Gráficas mostraban valores constantes
+═══════════════════════════════════════════════════════════════════
+
+SÍNTOMA:
+  Usuario reporta: "Las gráficas sólo mostraban un valor constante 
+                   e igual en las tres"
+
+CAUSA RAÍZ:
+  El setpoint inicial en el simulador estaba configurado a 0.0
+  Esto causaba:
+    - referencia = 0
+    - error = 0
+    - acción_control = 0
+    - salida = 0
+  Todo equilibrado sin dinámica, todas las series idénticas
+
+SOLUCIÓN IMPLEMENTADA:
+  Cambiar setpoint inicial de SETPOINT_DEFAULT (0.0) a 50.0
+  
+  Archivo: src/control_simulator.cpp, línea ~68
+  
+  Antes:
+    double setpoint = SETPOINT_DEFAULT;
+  
+  Después:
+    double setpoint = 50.0;  // Setpoint inicial para demostración
+
+RESULTADO:
+  ✓ Ahora hay dinámica visible
+  ✓ Gráficas muestran transitorio
+  ✓ Series diferenciadas por función (ref, control, salida)
+
+═══════════════════════════════════════════════════════════════════
+PROBLEMA #2: Compilación falla - Qt5 no encontrado
+═══════════════════════════════════════════════════════════════════
+
+SÍNTOMA:
+  Error: "Could not find a package configuration file provided by 'Qt5'"
+
+CAUSA:
+  Usuario indicó que usa Qt 6.9, pero CMakeLists.txt buscaba Qt5
+
+SOLUCIÓN:
+  1. Actualizar CMakeLists.txt raíz:
+     find_package(Qt5 COMPONENTS ...) 
+       → find_package(Qt6 REQUIRED COMPONENTS ...)
+  
+  2. Actualizar src/CMakeLists.txt:
+     find_package(Qt5 COMPONENTS ...) 
+       → find_package(Qt6 COMPONENTS ...)
+  
+  3. Actualizar target_link_libraries:
+     Qt5::Core Qt5::Gui Qt5::Charts 
+       → Qt6::Core Qt6::Gui Qt6::Charts
+
+ARCHIVOS MODIFICADOS:
+  - CMakeLists.txt (raíz)
+  - src/CMakeLists.txt
+
+RESULTADO:
+  ✓ CMake detecta Qt6 correctamente
+  ✓ Compilación procede sin errores de paquete
+
+═══════════════════════════════════════════════════════════════════
+PROBLEMA #3: Namespace QtCharts no existe en Qt6
+═══════════════════════════════════════════════════════════════════
+
+SÍNTOMA:
+  Error: "'QtCharts' is not a namespace-name"
+
+CAUSA:
+  En Qt6, no existe el namespace QtCharts separado como en Qt5
+  Los tipos están en el namespace global
+
+SOLUCIÓN:
+  Removar línea en mainwindow.h:
+    Antes: using namespace QtCharts;
+    Después: Eliminada
+
+  Los tipos (QChart, QChartView, QLineSeries) ya están disponibles
+  directamente después de #include
+
+ARCHIVO MODIFICADO:
+  - src/mainwindow.h, línea 26
+
+RESULTADO:
+  ✓ No hay conflictos de namespace
+  ✓ MOC (Meta-Object Compiler) compila exitosamente
+
+═══════════════════════════════════════════════════════════════════
+PROBLEMA #4: Faltan includes en mainwindow.cpp
+═══════════════════════════════════════════════════════════════════
+
+SÍNTOMA:
+  Error: "invalid use of incomplete type 'class QStatusBar'"
+
+CAUSA:
+  El archivo mainwindow.cpp no incluía <QStatusBar>
+  Solo estaba en mainwindow.h como forward declaration
+
+SOLUCIÓN:
+  Agregar include en mainwindow.cpp:
+    #include <QStatusBar>
+
+ARCHIVO MODIFICADO:
+  - src/mainwindow.cpp, línea 8
+
+RESULTADO:
+  ✓ QStatusBar está completamente definida
+  ✓ Métodos como showMessage() disponibles
+
+═══════════════════════════════════════════════════════════════════
+PROBLEMA #5: Faltan includes en control_simulator.cpp
+═══════════════════════════════════════════════════════════════════
+
+SÍNTOMA:
+  Error: "'setprecision' is not a member of 'std'"
+  Error: "'setw' is not a member of 'std'"
+
+CAUSA:
+  Faltan #include <iomanip> para funciones de formatting
+  También faltaba #include "config.h" para constantes
+
+SOLUCIÓN:
+  Agregar includes en control_simulator.cpp:
+    #include "config.h"
+    #include <iomanip>
+
+ARCHIVO MODIFICADO:
+  - src/control_simulator.cpp, línea 2-3
+
+RESULTADO:
+  ✓ Funciones std::setprecision() y std::setw() disponibles
+  ✓ Constantes KP_DEFAULT, KI_DEFAULT, etc. definidas
+
+═══════════════════════════════════════════════════════════════════
+PROBLEMA #6: Parámetros no definidos
+═══════════════════════════════════════════════════════════════════
+
+SÍNTOMA:
+  Error: "'KP_DEFAULT' was not declared in this scope"
+
+CAUSA:
+  control_simulator.cpp no incluía config.h
+
+SOLUCIÓN:
+  Agregado: #include "config.h" al inicio del archivo
+
+RESULTADO:
+  ✓ Todas las constantes del proyecto accesibles
+  ✓ Compilación exitosa
+
+═══════════════════════════════════════════════════════════════════
+RESUMEN DE CAMBIOS REALIZADOS
+═══════════════════════════════════════════════════════════════════
+
+CAMBIOS EN COMPILACIÓN (CMake):
+  ✓ CMakeLists.txt raíz: Qt5 → Qt6
+  ✓ src/CMakeLists.txt: Qt5 → Qt6
+  ✓ Ambos: set(CMAKE_AUTOMOC ON) para MOC automático
+
+CAMBIOS EN CÓDIGO:
+  ✓ mainwindow.h: Removido "using namespace QtCharts"
+  ✓ mainwindow.cpp: Agregado #include <QStatusBar>
+  ✓ control_simulator.cpp: Agregados #include "config.h" e #include <iomanip>
+  ✓ control_simulator.cpp: Setpoint = 50.0 para dinámicas visibles
+
+NUEVA INFRAESTRUCTURA:
+  ✓ run_demo.sh: Script para ejecutar simulador + GUI
+  ✓ ESTADO_PROYECTO.txt: Documentación de estado
+  ✓ Actualizado README.md
+
+═══════════════════════════════════════════════════════════════════
+RESULTADOS FINALES
+═══════════════════════════════════════════════════════════════════
+
+COMPILACIÓN: ✅ EXITOSA (sin errores críticos)
+
+Warnings remanentes (no bloquean):
+  - Métodos deprecados en Qt6 (axisX, axisY)
+    → Normal, no afecta funcionalidad
+  - Parámetro no usado en signal_handler
+    → Minor, solo informativo
+
+EJECUTABLES GENERADOS:
+  ✓ build/bin/gui_app (116 KB)
+  ✓ build/bin/control_simulator (23 KB)
+  ✓ build/bin/test_send (18 KB)
+  ✓ build/bin/test_receive (18 KB)
+
+FUNCIONAMIENTO VERIFICADO:
+  ✓ Simulador genera datos correctamente
+  ✓ GUI recibe datos y renderiza gráficas
+  ✓ Parámetros se pueden ajustar
+  ✓ Comunicación IPC funcionando
+
+═══════════════════════════════════════════════════════════════════
+LECCIONES APRENDIDAS
+═══════════════════════════════════════════════════════════════════
+
+1. Importancia de setpoints iniciales
+   → Sistema en equilibrio (referencia=salida) no muestra dinámicas
+   → Necesario setpoint ≠ 0 para observar comportamiento
+
+2. Cambios Qt5 → Qt6
+   → Namespaces reorganizados
+   → Algunos métodos deprecados pero funcionales
+   → CMAKE mínimo 3.16, no 3.10
+
+3. Includes deben estar presentes
+   → Incluso si se usan forward declarations en headers
+   → Control_simulator necesitaba config.h explícitamente
+
+4. Serialización manual es educativa
+   → Demuestra problemas de padding
+   → Facilita cross-compilation
+   → Más control a costa de más código
+
+═══════════════════════════════════════════════════════════════════
+
+Todos los problemas fueron resueltos satisfactoriamente.
+El proyecto está completamente funcional y listo para usar.
+
+═══════════════════════════════════════════════════════════════════

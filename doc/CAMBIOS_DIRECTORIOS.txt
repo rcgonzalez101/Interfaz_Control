@@ -1,0 +1,135 @@
+═══════════════════════════════════════════════════════════════════
+                 CAMBIOS DE ESTRUCTURA DE DIRECTORIOS
+═══════════════════════════════════════════════════════════════════
+
+FECHA: Diciembre 11, 2024
+RAZÓN: Reorganizar directorios de salida del CMake
+
+═══════════════════════════════════════════════════════════════════
+CAMBIOS REALIZADOS
+═══════════════════════════════════════════════════════════════════
+
+✅ MODIFICADOS:
+
+1. CMakeLists.txt (raíz)
+   - Cambio: CMAKE_BINARY_DIR → CMAKE_SOURCE_DIR
+   - Efectos:
+     • Ejecutables: build/bin/ → ./bin/
+     • Librerías: build/lib/ → ./lib/
+     • Headers: build/include/ → ./include/
+
+2. src/CMakeLists.txt
+   - Cambio: CMAKE_BINARY_DIR → CMAKE_SOURCE_DIR en configure_file()
+   - Efectos:
+     • Headers se copian directamente a ./include/
+
+3. run_demo.sh
+   - Cambio: Rutas de ejecutables
+   - build/bin/control_simulator → ./bin/control_simulator
+   - build/bin/gui_app → ./bin/gui_app
+
+4. build.sh
+   - Cambio: Mensajes de resumen
+   - Ahora muestra directorios correctos en raíz del proyecto
+
+5. README.md
+   - Actualizado: Estructura del proyecto
+   - Actualizadas instrucciones de compilación
+
+═══════════════════════════════════════════════════════════════════
+ESTRUCTURA ANTERIOR vs NUEVA
+═══════════════════════════════════════════════════════════════════
+
+ANTES (dentro de build/):
+  Interfaz_Control/
+  └── build/
+      ├── bin/
+      │   ├── gui_app
+      │   ├── control_simulator
+      │   ├── test_send
+      │   └── test_receive
+      ├── lib/
+      │   └── libcomm.a
+      └── include/
+          ├── comm.h
+          ├── config.h
+          └── ...
+
+AHORA (raíz del proyecto):
+  Interfaz_Control/
+  ├── bin/
+  │   ├── gui_app
+  │   ├── control_simulator
+  │   ├── test_send
+  │   └── test_receive
+  ├── lib/
+  │   └── libcomm.a
+  ├── include/
+  │   ├── comm.h
+  │   ├── config.h
+  │   └── ...
+  └── build/
+      └── (archivos intermedios solamente)
+
+═══════════════════════════════════════════════════════════════════
+VENTAJAS DE LA NUEVA ESTRUCTURA
+═══════════════════════════════════════════════════════════════════
+
+✓ Más limpia y profesional
+✓ Ejecutables y librerías más accesibles
+✓ Headers públicos separados y claros
+✓ build/ contiene solo archivos temporales
+✓ Más fácil de packagizar (instalar)
+✓ Compatible con estándar industrial
+
+═══════════════════════════════════════════════════════════════════
+CÓMO USAR CON LA NUEVA ESTRUCTURA
+═══════════════════════════════════════════════════════════════════
+
+Compilar:
+  $ bash build.sh
+
+Ejecutar simulador:
+  $ ./bin/control_simulator
+
+Ejecutar GUI:
+  $ ./bin/gui_app
+
+Ejecutar demos:
+  $ bash run_demo.sh
+
+Tests:
+  $ ./bin/test_send
+  $ ./bin/test_receive
+
+═══════════════════════════════════════════════════════════════════
+VERIFICACIÓN POST-CAMBIOS
+═══════════════════════════════════════════════════════════════════
+
+✓ Compilación exitosa
+✓ Ejecutables en ./bin/ (4 archivos)
+✓ Librerías en ./lib/ (libcomm.a)
+✓ Headers en ./include/ (4 archivos .h)
+✓ build/bin/ remoto, build/lib/ remoto
+✓ build/include/ remoto
+✓ run_demo.sh actualizado
+✓ build.sh muestra rutas correctas
+✓ README.md actualizado
+
+═══════════════════════════════════════════════════════════════════
+COMPATIBILIDAD
+═══════════════════════════════════════════════════════════════════
+
+✓ Backward compatible: build.sh sigue siendo el punto de entrada
+✓ CMakeLists.txt: cambio mínimo, solo variables de salida
+✓ Código fuente: sin cambios
+✓ Scripts: actualizados automáticamente
+
+═══════════════════════════════════════════════════════════════════
+
+Status: ✅ COMPLETADO CON ÉXITO
+
+Los directorios de salida están ahora organizados profesionalmente
+en la raíz del proyecto, no dentro de ./build/
+
+═══════════════════════════════════════════════════════════════════
