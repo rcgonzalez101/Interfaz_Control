@@ -1,3 +1,19 @@
+/*
+ * @file comm_config.h
+ * 
+ * @author Corsino (decisión de nombres y tamaños de cola)
+ * @author GitHub Copilot (organización)
+ * 
+ * @brief Configuración de comunicación POSIX Message Queues
+ * 
+ * Define:
+ *  - Nombres de colas (/mq_data_to_gui, /mq_params_to_proc)
+ *  - Atributos de cola: máximo de mensajes, tamaño máximo
+ *  - Timeouts: duración de operaciones no-bloqueantes
+ * 
+ * @note Los nombres /mq_* son globales en el sistema POSIX
+ */
+
 #ifndef COMM_CONFIG_H
 #define COMM_CONFIG_H
 

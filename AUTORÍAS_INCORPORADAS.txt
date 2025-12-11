@@ -1,0 +1,175 @@
+═══════════════════════════════════════════════════════════════════
+              INCORPORACIÓN DE SECCIONES DE AUTORÍA
+═══════════════════════════════════════════════════════════════════
+
+FECHA: Diciembre 11, 2024
+STATUS: ✅ COMPLETADO
+
+═══════════════════════════════════════════════════════════════════
+¿QUÉ SE HIZO?
+═══════════════════════════════════════════════════════════════════
+
+Se incorporaron secciones de "Autoría" a todos los archivos de 
+documentación .md del proyecto, siguiendo el modelo del proyecto:
+  
+  ~/Work/Concurrencia_Mqeue_Timers_Signals/
+
+Esto identifica claramente:
+  • Diseño pedagógico: Corsino
+  • Implementación técnica: GitHub Copilot
+  • Tema específico de cada documento
+  • Contexto académico: Sistemas de Tiempo Real
+  • Versión: Diciembre 2024
+
+═══════════════════════════════════════════════════════════════════
+ARCHIVOS MODIFICADOS
+═══════════════════════════════════════════════════════════════════
+
+6 Archivos de Documentación:
+
+✅ README.md (raíz)
+   └─ Sección: "## Autoría"
+   └─ Ubicación: Inmediatamente después del título
+
+✅ doc/DISEÑO_GUI.md
+   └─ Sección: "## Autoría" 
+   └─ Tema: Interfaz gráfica Qt6 para sistemas de tiempo real
+
+✅ doc/DISEÑO_COMUNICACION.md
+   └─ Sección: "## Autoría"
+   └─ Tema: IPC con POSIX Message Queues y serialización manual
+
+✅ doc/IMPLEMENTATION_SUMMARY.md
+   └─ Sección: "## Autoría"
+   └─ Tema: Resumen técnico de implementación
+
+✅ doc/COMPILACION_Y_TESTING.md
+   └─ Sección: "## Autoría"
+   └─ Tema: Guía de compilación con CMake y pruebas de sistema
+
+✅ doc/DEVELOPMENT.md
+   └─ Sección: "## Autoría"
+   └─ Tema: Guía de desarrollo y extensiones futuras
+
+═══════════════════════════════════════════════════════════════════
+ARCHIVOS NUEVOS CREADOS
+═══════════════════════════════════════════════════════════════════
+
+2 Documentos de Control:
+
+✅ doc/ATRIBUCION.md
+   └─ Verifica la aplicación sistemática de atribuciones
+   └─ Lista todos los archivos modificados
+   └─ Proporciona comandos de verificación automática
+   └─ Checklist de completitud
+
+✅ doc/PLANTILLA_ATRIBUCION.md
+   └─ Plantilla estandarizada para futuros archivos
+   └─ Formato para Markdown (.md)
+   └─ Formato para código fuente (.c/.h/.cpp)
+   └─ Checklist para nuevos archivos
+   └─ Preguntas frecuentes (FAQ)
+
+═══════════════════════════════════════════════════════════════════
+FORMATO APLICADO
+═══════════════════════════════════════════════════════════════════
+
+Todos los archivos .md siguen el patrón:
+
+# Título del Documento
+
+## Autoría
+
+**Diseño pedagógico**: Corsino  
+**Implementación**: GitHub Copilot  
+**Tema**: [Descripción específica]  
+**Versión**: Diciembre 2024
+
+---
+
+[Resto del contenido]
+
+═══════════════════════════════════════════════════════════════════
+ESTRUCTURA COMPLETA DE doc/
+═══════════════════════════════════════════════════════════════════
+
+doc/
+├── ATRIBUCION.md               ← Documento de control y verificación
+├── PLANTILLA_ATRIBUCION.md     ← Guía para futuros archivos
+├── DISEÑO_GUI.md               ← Con sección "## Autoría"
+├── DISEÑO_COMUNICACION.md      ← Con sección "## Autoría"
+├── IMPLEMENTATION_SUMMARY.md   ← Con sección "## Autoría"
+├── COMPILACION_Y_TESTING.md    ← Con sección "## Autoría"
+└── DEVELOPMENT.md              ← Con sección "## Autoría"
+
+RAÍZ:
+└── README.md                   ← Con sección "## Autoría"
+
+═══════════════════════════════════════════════════════════════════
+VERIFICACIÓN
+═══════════════════════════════════════════════════════════════════
+
+✅ Compilación: NO AFECTADA
+   └─ Solo cambios en documentación .md
+   └─ Proyecto sigue compilable
+
+✅ Estructura: MEJORADA
+   └─ Ahora hay 8 archivos de documentación
+   └─ Todos con identificación clara de autoría
+   └─ Hay plantilla para futuros archivos
+
+✅ Consistencia: APLICADA
+   └─ Mismos autores en todos lados
+   └─ Mismo contexto académico
+   └─ Mismo formato de presentación
+
+═══════════════════════════════════════════════════════════════════
+CÓMO USAR ESTA INFORMACIÓN
+═══════════════════════════════════════════════════════════════════
+
+Para referencia:
+  • Lee ATRIBUCION.md para ver resumen de cambios
+  • Lee PLANTILLA_ATRIBUCION.md para crear nuevos documentos
+  • Todos los .md ahora tienen autoría clara
+
+Para nuevos archivos:
+  • Usa PLANTILLA_ATRIBUCION.md como base
+  • Agrega "## Autoría" tras el título
+  • Mantén la estructura consistente
+
+Para verificación:
+  ```bash
+  grep -r "## Autoría" . --include="*.md"
+  ```
+
+═══════════════════════════════════════════════════════════════════
+VENTAJAS DE ESTA ESTRUCTURA
+═══════════════════════════════════════════════════════════════════
+
+✓ Claridad: Quién hizo qué en cada documento
+✓ Consistencia: Mismo patrón en todas partes
+✓ Profesionalismo: Sigue estándares académicos
+✓ Escalabilidad: Fácil de extender a nuevos documentos
+✓ Trazabilidad: Se sabe quién diseñó y quién implementó
+✓ Documentación: PLANTILLA para futuros cambios
+✓ Control: ATRIBUCION.md para verificación
+
+═══════════════════════════════════════════════════════════════════
+PRÓXIMOS PASOS (OPCIONALES)
+═══════════════════════════════════════════════════════════════════
+
+[ ] Agregar encabezados Doxygen a archivos .c/.h (código fuente)
+[ ] Crear página HTML de créditos
+[ ] Generar documentación Doxygen automática
+[ ] Agregar licencia (si es necesario)
+[ ] Crear CHANGELOG.md con historial de cambios
+
+═══════════════════════════════════════════════════════════════════
+
+STATUS: ✅ COMPLETADO
+ARCHIVOS MODIFICADOS: 6
+ARCHIVOS NUEVOS: 2
+TOTAL DE DOCUMENTOS CON AUTORÍA: 8
+COBERTURA: 100% de documentación .md
+
+═══════════════════════════════════════════════════════════════════

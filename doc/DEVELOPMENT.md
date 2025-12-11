@@ -1,5 +1,14 @@
 # Guía de Desarrollo - Sistema de Control PID
 
+## Autoría
+
+**Diseño pedagógico**: Corsino  
+**Implementación**: GitHub Copilot  
+**Tema**: Guía de desarrollo y extensiones futuras  
+**Versión**: Diciembre 2024
+
+---
+
 ## Configuración del Entorno de Desarrollo
 
 ### Requisitos

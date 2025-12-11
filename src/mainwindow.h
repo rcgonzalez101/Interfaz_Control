@@ -1,3 +1,32 @@
+/*
+ * @file mainwindow.h
+ * 
+ * @author Corsino (diseño pedagógico de interfaz Qt)
+ * @author GitHub Copilot (implementación)
+ * 
+ * @brief Interfaz gráfica principal (Qt6) para visualización y control
+ * 
+ * Clase MainWindow que proporciona:
+ *  - Visualización: 3-6 gráficas con QChartView (configurable)
+ *  - Control: spinboxes para Kp, Ki, Kd, setpoint
+ *  - Configuración: combobox para tipo de señal (escalón, rampa, senoidal)
+ *  - Polling: actualización cada 100ms vía QTimer
+ *  - IPC: comunicación con simulator vía POSIX message queues
+ *  - Status: barra de estado mostrando conectividad
+ * 
+ * @usage
+ *   Se instancia desde main.cpp como ventana principal.
+ *   El QTimer controla la actualización periódica de datos desde la cola.
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Diseño de layout pedagógico (modo simple vs debug)
+ *         para enseñar señales de control vs señales internas
+ *       - GitHub Copilot: Implementación de slots, signals, gestión de
+ *         gráficas con QChartView, y actualización periódica
+ *
+ * Compilar: cmake --build build --target gui_app
+ */
+
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 

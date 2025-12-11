@@ -1,3 +1,31 @@
+/*
+ * @file mainwindow.cpp
+ * 
+ * @author Corsino (diseño de interfaz y control de aplicación)
+ * @author GitHub Copilot (implementación)
+ * 
+ * @brief Implementación de la ventana principal (Qt6)
+ * 
+ * Implementa:
+ *  - Construcción de UI: gráficas, controles, layout
+ *  - Gestión de gráficas: series de datos, actualización de ejes
+ *  - Slots para controles: spinboxes, comboboxes, botones
+ *  - QTimer: polling periódico cada 100ms
+ *  - IPC: recepción de datos y envío de parámetros
+ *  - Status bar: visualización de estado de conexión
+ * 
+ * @usage
+ *   Instanciada como ventana principal desde main.cpp
+ *   Controla toda la lógica de interacción usuario-simulador
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Diseño pedagógico del layout y flujo de control
+ *       - GitHub Copilot: Implementación de Qt signals/slots, QTimer,
+ *         gestión de gráficas con QChartView
+ *
+ * Compilar: cmake --build build --target gui_app
+ */
+
 #include "mainwindow.h"
 #include <QGridLayout>
 #include <QVBoxLayout>

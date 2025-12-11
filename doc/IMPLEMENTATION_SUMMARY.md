@@ -1,5 +1,14 @@
 # Resumen de Implementación - Fase 1
 
+## Autoría
+
+**Diseño pedagógico**: Corsino  
+**Implementación**: GitHub Copilot  
+**Tema**: Resumen técnico de implementación  
+**Versión**: Diciembre 2024
+
+---
+
 ## ✅ Completado
 
 ### Documentación de Diseño

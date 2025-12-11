@@ -1,3 +1,27 @@
+/*
+ * @file test_receive.cpp
+ * 
+ * @author Corsino (diseño de programa de prueba)
+ * @author GitHub Copilot (implementación)
+ * 
+ * @brief Programa de prueba: recepción de mensajes de datos
+ * 
+ * Prueba unitaria para verificar:
+ *  - Apertura de colas POSIX
+ *  - Recepción bloqueante vía IPC
+ *  - Deserialización de mensajes de datos
+ *  - Interpretación correcta de DataMessage
+ * 
+ * @usage ./bin/test_receive
+ *        (En otra terminal: ./bin/test_send)
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Diseño de casos de prueba pedagógicos
+ *       - GitHub Copilot: Implementación con validación de datos
+ *
+ * Compilar: cmake --build build --target test_receive
+ */
+
 #include "comm.h"
 #include <iostream>
 #include <unistd.h>

@@ -1,5 +1,15 @@
 # Sistema de Control PID - Interfaz Gráfico Qt6
 
+## Autoría
+
+**Diseño pedagógico y arquitectura**: Corsino  
+**Implementación**: GitHub Copilot  
+**Revisión y validación**: Corsino  
+**Curso**: Sistemas de Tiempo Real  
+**Versión**: Diciembre 2024
+
+---
+
 **Proyecto educativo**: Sistema de tiempo real para visualización y control de sistemas dinámicos mediante PID.
 
 ## 📋 Características

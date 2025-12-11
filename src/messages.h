@@ -1,3 +1,22 @@
+/*
+ * @file messages.h
+ * 
+ * @author Corsino (diseño de tipos de mensaje)
+ * @author GitHub Copilot (implementación)
+ * 
+ * @brief Definiciones de estructuras de mensaje para IPC
+ * 
+ * Define dos tipos de mensaje intercambiados entre procesos:
+ *  - DataMessage (57 bytes): datos de control enviados a GUI
+ *  - ParamsMessage (37 bytes): parámetros PID recibidos de GUI
+ * 
+ * Usa serialización manual (sin padding) para portabilidad.
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Diseño de tipos para pedagogía clara
+ *       - GitHub Copilot: Implementación de estructuras
+ */
+
 #ifndef MESSAGES_H
 #define MESSAGES_H
 

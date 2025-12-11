@@ -1,5 +1,14 @@
 # Diseño de Interfaz Gráfica - Sistema de Control PID
 
+## Autoría
+
+**Diseño pedagógico**: Corsino  
+**Implementación**: GitHub Copilot  
+**Tema**: Interfaz gráfica Qt6 para sistemas de tiempo real  
+**Versión**: Diciembre 2024
+
+---
+
 ## 1. Estructura General
 
 ### 1.1 Descripción Funcional

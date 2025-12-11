@@ -1,3 +1,30 @@
+/*
+ * @file comm.cpp
+ * 
+ * @author Corsino (diseño de estrategia de serialización)
+ * @author GitHub Copilot (implementación)
+ * 
+ * @brief Implementación de comunicación IPC con POSIX Message Queues
+ * 
+ * Proporciona funcionalidad para:
+ *  - Serialización/deserialización de mensajes de datos y parámetros
+ *  - Conversión de endianness para portabilidad
+ *  - Gestión de colas POSIX con envío/recepción no-bloqueante
+ *  - Manejo robusto de errores y timeouts
+ * 
+ * @usage
+ *   Se enlaza como librería estática (libcomm.a) con otros ejecutables
+ *   que necesiten comunicación IPC.
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Decisión de serialización manual byte-by-byte para
+ *         evitar padding y asegurar portabilidad entre plataformas
+ *       - GitHub Copilot: Implementación de funciones de conversión
+ *         de datos y gestión de colas
+ *
+ * Compilar: cmake --build build
+ */
+
 #include "comm.h"
 #include <iostream>
 #include <cerrno>

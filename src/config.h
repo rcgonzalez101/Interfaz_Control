@@ -1,3 +1,25 @@
+/*
+ * @file config.h
+ * 
+ * @author Corsino (definición de parámetros pedagógicos)
+ * @author GitHub Copilot (organización)
+ * 
+ * @brief Parámetros de configuración del sistema de control PID
+ * 
+ * Define constantes y macros para:
+ *  - Modo de representación: simple (3 gráficas) vs debug (6 gráficas)
+ *  - Parámetros PID: rangos, valores iniciales de Kp, Ki, Kd
+ *  - Setpoint: rango y valor inicial
+ *  - Gráficas: número de puntos históricos a mostrar
+ *  - Periodo de actualización: frecuencia de simulación
+ * 
+ * @note Modificar estos valores para:
+ *       - Cambiar dinámicas del sistema
+ *       - Ajustar rango de parámetros en GUI
+ *       - Tuning de constantes PID
+ *       - Cambiar entre modo pedagógico simple y debug avanzado
+ */
+
 #ifndef CONFIG_H
 #define CONFIG_H
 

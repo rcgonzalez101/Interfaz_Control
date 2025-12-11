@@ -1,3 +1,23 @@
+/*
+ * @file comm.h
+ * 
+ * @author Corsino (diseño de interfaz IPC)
+ * @author GitHub Copilot (implementación de serialización)
+ * 
+ * @brief Interfaz de comunicación IPC con POSIX Message Queues
+ * 
+ * Define la API pública para:
+ *  - Serialización/deserialización de mensajes (sin padding)
+ *  - Gestión de colas POSIX (crear, cerrar, enviar, recibir)
+ *  - Tipos de datos para intercambio entre procesos
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Decisión de usar serialización manual para evitar padding
+ *         y hacer código portable entre arquitecturas
+ *       - GitHub Copilot: Implementación de funciones de serialización
+ *         con soporte para endianness
+ */
+
 #ifndef COMM_H
 #define COMM_H
 

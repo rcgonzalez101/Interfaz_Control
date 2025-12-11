@@ -1,3 +1,26 @@
+/*
+ * @file test_send.cpp
+ * 
+ * @author Corsino (diseño de programa de prueba)
+ * @author GitHub Copilot (implementación)
+ * 
+ * @brief Programa de prueba: envío de mensajes de datos
+ * 
+ * Prueba unitaria para verificar:
+ *  - Creación de colas POSIX
+ *  - Serialización de mensajes de datos
+ *  - Envío no-bloqueante vía IPC
+ *  - Formato correcto de DataMessage
+ * 
+ * @usage ./bin/test_send
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Diseño de casos de prueba pedagógicos
+ *       - GitHub Copilot: Implementación con salida informativa
+ *
+ * Compilar: cmake --build build --target test_send
+ */
+
 #include "comm.h"
 #include <iostream>
 #include <unistd.h>

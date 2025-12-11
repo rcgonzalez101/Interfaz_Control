@@ -1,3 +1,30 @@
+/*
+ * @file control_simulator.cpp
+ * 
+ * @author Corsino (diseño del modelo PID y simulación)
+ * @author GitHub Copilot (implementación)
+ * 
+ * @brief Proceso simulador: genera datos de control PID en tiempo real
+ * 
+ * Implementa:
+ *  - Generadores de señal: escalón, rampa/triangular, senoidal
+ *  - Controlador PID: componentes P, I, D discretizados
+ *  - Modelo de planta: sistema de primer orden
+ *  - IPC: comunica datos con GUI vía message queues
+ *  - Recepción no-bloqueante: lee parámetros sin pausar simulación
+ *  - Dinámica visible: setpoint=50 para mostrar respuesta del sistema
+ * 
+ * @usage ./bin/control_simulator
+ * 
+ * @note Contribuciones:
+ *       - Corsino: Diseño de ecuaciones diferenciales de la planta
+ *         y fórmulas discretas del PID
+ *       - GitHub Copilot: Implementación del simulador con actualización
+ *         periódica, manejo de señales, y comunicación IPC
+ *
+ * Compilar: cmake --build build --target control_simulator
+ */
+
 #include "comm.h"
 #include "config.h"
 #include <iostream>

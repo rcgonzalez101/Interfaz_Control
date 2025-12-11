@@ -1,5 +1,14 @@
 # Diseño de Comunicación - Sistema de Control PID
 
+## Autoría
+
+**Diseño pedagógico**: Corsino  
+**Implementación**: GitHub Copilot  
+**Tema**: IPC con POSIX Message Queues y serialización manual  
+**Versión**: Diciembre 2024
+
+---
+
 ## 1. Descripción General
 
 ### 1.1 Arquitectura de Comunicación
